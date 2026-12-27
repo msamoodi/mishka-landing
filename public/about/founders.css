@@ -1,0 +1,130 @@
+#founders .founders {
+  display: block;
+}
+
+.founders article {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 6vw;
+  padding: 1vw 3vw;
+}
+
+.founders article + article {
+  grid-template-columns: 3fr 2fr;
+  margin-top: 4vw;
+  padding-top: 5vw;
+  border-top: 1px solid var(--hair);
+}
+
+.founders article + article .founder-art {
+  grid-column: 2;
+  grid-row: 1;
+  --tilt: 24deg;
+}
+
+.founder-art {
+  --tilt: -24deg;
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 1.36;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+}
+
+.founder-photo {
+  width: 72%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  position: relative;
+}
+
+.founders .founder-photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 0;
+  margin: 0;
+}
+
+.founder-photo img[src$="mohsen.webp"] {
+  transform: scale(1.045);
+}
+
+.founder-orbit {
+  position: absolute;
+  inset: 24% -5%;
+  border: 1px solid #b9acff85;
+  border-radius: 50%;
+  rotate: var(--tilt);
+}
+
+.founder-orbit svg {
+  position: absolute;
+  width: 15%;
+  height: auto;
+  aspect-ratio: 1;
+  right: 6%;
+  top: -2%;
+  translate: 50% -50%;
+}
+
+.founder-orbit svg + svg {
+  width: 9%;
+  left: 5%;
+  top: 72%;
+  translate: -50% -50%;
+}
+
+.founder-role {
+  display: block;
+  font-size: clamp(15px, 1.25vw, 24px);
+  margin-bottom: .9em;
+}
+
+.founders h3 {
+  font-size: clamp(32px, 4.65vw, 94px);
+  line-height: 1.05;
+  letter-spacing: -.06em;
+}
+
+.founders article p {
+  max-width: 52ch;
+  font-size: clamp(16px, 1.36vw, 25px);
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .founder-orbit {
+    transform: rotate(calc(20deg * (1 - var(--presence, 1))));
+    transition: transform .3s ease-out;
+  }
+}
+
+@media (max-width: 720px) {
+  .founders article,
+  .founders article + article {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 8px 0 0;
+  }
+  .founders article + article {
+    margin-top: 36px;
+    padding-top: 40px;
+  }
+  .founders article + article .founder-art {
+    grid-column: 1;
+  }
+  .founder-art {
+    width: min(65vw, 300px);
+  }
+  .founders h3 {
+    font-size: 9vw;
+  }
+  .founder-role {
+    margin-bottom: .6em;
+  }
+}

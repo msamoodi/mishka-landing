@@ -1,0 +1,26 @@
+@media (prefers-reduced-motion:no-preference){
+  /* Fade the individual items instead of dimming the entire group twice. */
+  main .scroll-fade:is(.path-walk,.route,.proof-track,.connected-tools,.growth-story){opacity:1}
+  main .in-view-motion:not(:focus-within){
+    opacity:calc(.3 + .7 * var(--focus-amount,1));
+  }
+  main .block > h2.in-view-motion::after{
+    transform:scaleX(var(--focus-amount,1));
+    transform-origin:left;
+  }
+  .in-view-motion:is(.route li,.proof-track li,.path-label) svg{
+    scale:calc(.62 + .38 * var(--focus-amount,1));
+    rotate:calc(-52deg * (1 - var(--focus-amount,1)));
+  }
+  .in-view-motion:is(.candidate,.workbench,.connected-tools article,.closing > div,.path-copy h3){
+    scale:calc(.967 + .033 * var(--focus-amount,1));
+  }
+  .in-view-motion:is(.candidate,.workbench,.connected-tools article,.closing > div):focus-within{scale:1}
+  .path-phone{scale:calc(.94 + .06 * var(--shape-focus,1))}
+  .path-stage .path-accent,.tool-link svg,.device-sun,.closing > svg{rotate:var(--scroll-turn,0deg)}
+  .team-art>use:last-child,.device-star,.path-stage .path-spark{rotate:calc(-1 * var(--scroll-turn,0deg))}
+  .path-stage .path-shape{scale:calc(.8 + .2 * var(--shape-focus,1))}
+  .roster .skill-dots i{scale:calc(.45 + .55 * var(--focus-amount,1))}
+  .measures i:before{transform:scaleX(var(--focus-amount,1));transform-origin:left}
+}
+@media(prefers-reduced-motion:no-preference){.route li.in-view-motion{animation:none}}

@@ -14,15 +14,15 @@ export default async function Image() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#0E1033",
+          background: "#131134",
         }}
       >
         <div style={{ fontSize: 60, fontWeight: 700, color: "white" }}>Mishka</div>
         <div style={{ fontSize: 42, fontWeight: 600, color: "white", marginTop: 28, maxWidth: 920, lineHeight: 1.2 }}>
-          Build Your Digital Career with AI-Guided Courses
+          Your AI career companion
         </div>
         <div style={{ fontSize: 26, color: "rgba(255,255,255,0.85)", marginTop: 24 }}>
-          Product Design · UX Research · Branding · Marketing · Data &amp; AI
+          Build skills, develop your team and hire with confidence.
         </div>
       </div>
     ),
