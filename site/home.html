@@ -124,7 +124,19 @@
     </div>
     </div>
     <a class="badge" aria-label="Get early access" href="https://app.mishkaapp.com" target="_blank" rel="noopener">
-      <svg viewBox="0 0 150 150" class="spin"><path id="circle" fill="none" d="M75 75m-60,0a60 60 0 1,1 120 0a60 60 0 1,1-120 0"/><text><textPath href="#circle" textLength="376">EARLY ACCESS ✳ EARLY ACCESS ✳ </textPath></text></svg>
+      <svg viewBox="0 0 150 150" class="spin" aria-hidden="true">
+        <defs>
+          <path id="badge-arc" d="M15 75a60 60 0 0 1 120 0"/>
+          <path id="badge-star" fill="none" stroke="currentColor" stroke-width="1.2"
+                d="M-6 0H6 M0 -6V6 M-4.24 -4.24L4.24 4.24 M-4.24 4.24L4.24 -4.24"/>
+        </defs>
+        <g text-anchor="middle">
+          <text><textPath href="#badge-arc" startOffset="50%" textLength="154">EARLY ACCESS</textPath></text>
+          <text transform="rotate(180 75 75)"><textPath href="#badge-arc" startOffset="50%" textLength="154">EARLY ACCESS</textPath></text>
+        </g>
+        <use href="#badge-star" x="11" y="75"/>
+        <use href="#badge-star" x="139" y="75"/>
+      </svg>
       <span><svg><use href="#arrow"/></svg></span>
     </a>
   </section>
