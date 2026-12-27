@@ -122,6 +122,28 @@ if (wave) {
   const labels = all('.feature-wave li').map(el=>el.textContent.toUpperCase());
   let repeat = 0, distance = 0, last = 0, frame = 0, inView = false;
   const ns = 'http://www.w3.org/2000/svg';
+  const stars = wave.querySelector('.wave-stars');
+  const markers = [];
+  let pathLength = 0;
+  let fontSize = 0;
+
+  function positionWave() {
+    textPath.setAttribute('startOffset', -distance);
+    for (const { element, centre } of markers) {
+      const at = centre - distance;
+      if (at < 0 || at > pathLength) {
+        element.setAttribute('visibility', 'hidden');
+        continue;
+      }
+      const point = path.getPointAtLength(at);
+      const tangent = path.getPointAtLength(at + 1);
+      const angle = Math.atan2(tangent.y - point.y, tangent.x - point.x) * 180 / Math.PI;
+      element.removeAttribute('visibility');
+      element.setAttribute('transform',
+        `translate(${point.x} ${point.y}) rotate(${angle}) translate(0 ${-fontSize * .36}) scale(${fontSize * .028})`);
+    }
+  }
+
   function layoutWave(){
     if (reduced.matches) {
       wave.style.removeProperty('--wave-alpha');
@@ -139,38 +161,53 @@ if (wave) {
     const rise = 1.49*em;
     const bend = dy => ' c '+half*.36+' 0 '+half*.64+' '+dy+' '+half+' '+dy;
     path.setAttribute('d', 'M '+start+' '+(1.39*em)+(bend(rise)+bend(-rise)).repeat(3));
-    const part = document.createElementNS(ns,'text');
-    labels.forEach(label=>{
-      const star=document.createElementNS(ns,'tspan');
-      star.setAttribute('dy',-.065*em);
-      star.textContent=' ✳︎ ';
-      const word=document.createElementNS(ns,'tspan');
-      word.setAttribute('class','feature-name');
-      word.setAttribute('dy',.065*em);
-      word.textContent=label;
-      part.append(star,word);
-    });
-    const svg = wave.querySelector('svg');
-    svg.append(part);
+    fontSize = em;
+    pathLength = path.getTotalLength();
+    const part = document.createElementNS(ns, 'text');
+    for (const label of labels) {
+      const space = document.createElementNS(ns, 'tspan');
+      space.setAttribute('class', 'wave-space');
+      space.textContent = '\u00a0'.repeat(4);
+      const word = document.createElementNS(ns, 'tspan');
+      word.textContent = label;
+      part.append(space, word);
+    }
+    // Measure the gaps once, using the same font and spacing as the moving text.
+    textPath.ownerSVGElement.append(part);
     repeat = part.getComputedTextLength();
+    const centres = [...part.querySelectorAll('.wave-space')].map(space =>
+      space.getStartPositionOfChar(0).x + space.getComputedTextLength() / 2);
     part.remove();
-    if(!repeat) {wave.classList.remove('ready');return;}
+    if (!repeat) {
+      wave.classList.remove('ready');
+      return;
+    }
     textPath.replaceChildren();
-    const count = 2 + Math.ceil(path.getTotalLength()/repeat);
-    for(let i=0;i<count;i++)textPath.append(...part.cloneNode(true).childNodes);
+    stars.replaceChildren();
+    markers.length = 0;
+    const count = 2 + Math.ceil(pathLength / repeat);
+    for (let i = 0; i < count; i++) {
+      textPath.append(...part.cloneNode(true).childNodes);
+      for (const offset of centres) {
+        const element = document.createElementNS(ns, 'use');
+        element.setAttribute('href', '#wave-star');
+        stars.append(element);
+        markers.push({ element, centre: i * repeat + offset });
+      }
+    }
     // Start at the AI companion label, leaving some space for its star.
     if (initial) {
       const lead = w > 760 ? w*.48 : w*.36;
       distance = (lead - path.getTotalLength()/2 + repeat) % repeat;
     }
     distance %= repeat;
-    textPath.setAttribute('startOffset',-distance);
+    positionWave();
     queueScroll();
   }
   function animateWave(now){
     if (last) distance = (distance + Math.min(now-last,64) * repeat/32000) % repeat;
     last=now;
-    textPath.setAttribute('startOffset',-distance);
+    positionWave();
     frame=requestAnimationFrame(animateWave);
   }
   function playWave(){

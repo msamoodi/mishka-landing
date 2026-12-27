@@ -57,8 +57,8 @@
   <meta name="theme-color" content="#131134">
   <link rel="icon" type="image/png" href="/assets/app-icon.png?v=9a90bf1a7246">
   <link rel="preload" href="/assets/Inter.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=8ee15ab8dd">
-  <script defer src="/main.js?v=df2fed6515"></script>
+  <link rel="stylesheet" href="/style.css?v=917d6e2c9e">
+  <script defer src="/main.js?v=06c40e3d82"></script>
 </head>
 <body class="page-home" id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="library" aria-hidden="true">
@@ -132,9 +132,14 @@
 
 <div class="wave-track">
 <div class="feature-wave" role="group" aria-label="Mishka features">
-  <ul><li>AI Companion</li><li>Practical Projects</li><li>Team Reporting</li><li>Role Requirements</li><li>Skills-Based Hiring</li><li>Skills Assessment</li></ul>
+  <ul><li><svg class="wave-star" aria-hidden="true" viewBox="-10 -10 20 20"><use href="#wave-star"/></svg>AI Companion</li><li><svg class="wave-star" aria-hidden="true" viewBox="-10 -10 20 20"><use href="#wave-star"/></svg>Practical Projects</li><li><svg class="wave-star" aria-hidden="true" viewBox="-10 -10 20 20"><use href="#wave-star"/></svg>Team Reporting</li><li><svg class="wave-star" aria-hidden="true" viewBox="-10 -10 20 20"><use href="#wave-star"/></svg>Role Requirements</li><li><svg class="wave-star" aria-hidden="true" viewBox="-10 -10 20 20"><use href="#wave-star"/></svg>Skills-Based Hiring</li><li><svg class="wave-star" aria-hidden="true" viewBox="-10 -10 20 20"><use href="#wave-star"/></svg>Skills Assessment</li></ul>
   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <defs><path id="wave-line"/></defs>
+    <defs>
+      <path id="wave-line"/>
+      <path id="wave-star" fill="none" stroke="currentColor" stroke-width="1.4"
+            d="M-10 0H10 M0 -10V10 M-7.07 -7.07L7.07 7.07 M-7.07 7.07L7.07 -7.07"/>
+    </defs>
+    <g class="wave-stars"></g>
     <use href="#wave-line" class="guide"/>
     <text><textPath href="#wave-line"></textPath></text>
   </svg>

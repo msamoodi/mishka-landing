@@ -342,7 +342,7 @@ output{display:block;font-size:clamp(46px,5.75vw,120px);font-weight:680;letter-s
   padding-right:28px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23131134' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;
-  background-position:right 5px center;
+  background-position:right 3px center;
 }
 @media(forced-colors:active){
   .contact-form select{appearance:auto;background-image:none}
@@ -580,14 +580,15 @@ figcaption{color:#bab6d3;font-size:clamp(13px,1vw,18px);margin-top:1.2em;letter-
 .feature-wave::before,.feature-wave::after{content:"";position:absolute;height:calc(100% + 14px);top:-7px;left:calc(var(--rail) - 6px);width:13px;opacity:.55;background:linear-gradient(var(--ink),var(--ink)) top 6px left/100% 1px no-repeat,linear-gradient(var(--ink),var(--ink)) bottom 7px left/100% 1px no-repeat,linear-gradient(var(--ink),var(--ink)) top center/1px 13px no-repeat,linear-gradient(var(--ink),var(--ink)) bottom center/1px 13px no-repeat}
 .feature-wave::after{left:auto;right:calc(var(--rail) - 6px)}
 .feature-wave ul{list-style:none;display:flex;gap:.55em 1.45em;flex-wrap:wrap;justify-content:center;align-content:center;margin:0;padding:1em 5vw;font-size:clamp(16px,2vw,36px);font-weight:400}
-.feature-wave li:before{content:'✳︎';color:var(--yellow);margin-right:.4em}
-.feature-wave svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;font-size:inherit;font-weight:610;letter-spacing:-.032em;word-spacing:.03em;visibility:hidden;mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);opacity:var(--wave-alpha,1)}
+.feature-wave .wave-star{width:.82em;height:.82em;margin-right:.4em;vertical-align:middle}
+.feature-wave :is(.wave-star,.wave-stars){color:var(--yellow)}
+.feature-wave > svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;font-size:inherit;font-weight:610;letter-spacing:-.032em;word-spacing:.03em;visibility:hidden;mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);opacity:var(--wave-alpha,1)}
 .feature-wave .guide{fill:none;stroke:#faf7f12e;stroke-width:1;stroke-dasharray:2 5}
-.feature-wave tspan:not(.feature-name){fill:var(--yellow);font-weight:400;font-size:.78em;letter-spacing:0}
+.feature-wave .wave-space{letter-spacing:0;word-spacing:0}
 @media(prefers-reduced-motion:no-preference){
  .feature-wave.ready{height:3.56em}
  .feature-wave.ready ul{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
- .feature-wave.ready svg{visibility:visible}
+ .feature-wave.ready > svg{visibility:visible}
  .hero .scene{translate:0 calc(var(--scrolled,0px)*.84)}
  .hero :is(.scene,.copy,.badge){opacity:var(--hero-alpha,1)}
  .hero.faded .copy a,.hero.faded .badge,.hero.faded .scene{pointer-events:none}
@@ -608,7 +609,7 @@ figcaption{color:#bab6d3;font-size:clamp(13px,1vw,18px);margin-top:1.2em;letter-
 }
 
 @media(max-width:600px){
- .feature-wave svg{letter-spacing:-.014em}
+ .feature-wave > svg{letter-spacing:-.014em}
 }
 
 /* One comparison for individual and employer plans. */
